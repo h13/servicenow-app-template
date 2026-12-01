@@ -18,4 +18,8 @@ extend-exclude = [
   "metadata/",
   "src/fluent/generated/",
   "*.xml",
+  # Generated, integrity-checked files — a spell-fix there (e.g.
+  # devlop -> develop) breaks the checksums recorded in mise.lock.
+  "*.lock",
+  ".mise/",
 ]
