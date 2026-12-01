@@ -2,7 +2,9 @@
 
 [![CI](https://github.com/h13/servicenow-app-template/actions/workflows/ci.yml/badge.svg)](https://github.com/h13/servicenow-app-template/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://github.com/h13/servicenow-app-template/blob/main/LICENSE)
-[![Node.js](https://img.shields.io/badge/Node.js-24%2B-green.svg)](https://nodejs.org/)
+[![Toolchain: mise](https://img.shields.io/badge/toolchain-mise-green.svg)](https://mise.jdx.dev/)
+[![Node.js](https://img.shields.io/badge/dynamic/toml?url=https%3A%2F%2Fraw.githubusercontent.com%2Fh13%2Fservicenow-app-template%2Fmain%2F.mise.toml&query=%24.tools.node&label=node&logo=nodedotjs&color=green)](https://nodejs.org/)
+[![pnpm](https://img.shields.io/badge/dynamic/toml?url=https%3A%2F%2Fraw.githubusercontent.com%2Fh13%2Fservicenow-app-template%2Fmain%2F.mise.toml&query=%24.tools.pnpm&label=pnpm&logo=pnpm&color=green)](https://pnpm.io/)
 [![TypeScript](https://img.shields.io/badge/TypeScript-strict-blue.svg)](https://www.typescriptlang.org/)
 [![ServiceNow SDK](https://img.shields.io/badge/ServiceNow%20SDK-Fluent-4285F4.svg)](https://servicenow.github.io/sdk/)
 
@@ -54,11 +56,11 @@
 
 ## 前提条件
 
-| ツール                         | バージョン | 用途                                                   |
-| ------------------------------ | ---------- | ------------------------------------------------------ |
-| [mise](https://mise.jdx.dev/)  | 最新       | ランタイムバージョン管理（Node.js を自動インストール） |
-| [Node.js](https://nodejs.org/) | 24+        | ランタイム（mise が自動管理）                          |
-| [pnpm](https://pnpm.io/)       | 11+        | パッケージマネージャ（`corepack enable` で自動有効化） |
+| ツール                         | バージョン                        | 用途                                                   |
+| ------------------------------ | --------------------------------- | ------------------------------------------------------ |
+| [mise](https://mise.jdx.dev/)  | 最新                              | ランタイムバージョン管理（Node.js を自動インストール） |
+| [Node.js](https://nodejs.org/) | [`.mise.toml`](.mise.toml) で固定 | ランタイム（mise が自動管理）                          |
+| [pnpm](https://pnpm.io/)       | [`.mise.toml`](.mise.toml) で固定 | パッケージマネージャ（mise が自動管理）                |
 
 ### インストール手順
 
@@ -67,7 +69,7 @@
 brew install mise
 mise trust   # このリポジトリの .mise.toml を信頼
 
-# 2. Node.js は mise が自動管理（.mise.toml で node 24 を指定）
+# 2. Node.js と pnpm は mise が自動管理（.mise.toml が正確なバージョンを固定）
 mise install
 
 # 3. pnpm を有効化（corepack 経由）
@@ -78,7 +80,7 @@ pnpm install
 ```
 
 > [!NOTE]
-> `mise` を使わない場合は Node.js 24 以上を手動でインストールしてください。
+> `mise` を使わない場合は [`.mise.toml`](.mise.toml) に固定された Node.js と pnpm を手動でインストールしてください。
 
 ## クイックスタート
 
