@@ -2,7 +2,9 @@
 
 [![CI](https://github.com/h13/servicenow-app-template/actions/workflows/ci.yml/badge.svg)](https://github.com/h13/servicenow-app-template/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://github.com/h13/servicenow-app-template/blob/main/LICENSE)
-[![Node.js](https://img.shields.io/badge/Node.js-24%2B-green.svg)](https://nodejs.org/)
+[![Toolchain: mise](https://img.shields.io/badge/toolchain-mise-green.svg)](https://mise.jdx.dev/)
+[![Node.js](https://img.shields.io/badge/dynamic/toml?url=https%3A%2F%2Fraw.githubusercontent.com%2Fh13%2Fservicenow-app-template%2Fmain%2F.mise.toml&query=%24.tools.node&label=node&logo=nodedotjs&color=green)](https://nodejs.org/)
+[![pnpm](https://img.shields.io/badge/dynamic/toml?url=https%3A%2F%2Fraw.githubusercontent.com%2Fh13%2Fservicenow-app-template%2Fmain%2F.mise.toml&query=%24.tools.pnpm&label=pnpm&logo=pnpm&color=green)](https://pnpm.io/)
 [![TypeScript](https://img.shields.io/badge/TypeScript-strict-blue.svg)](https://www.typescriptlang.org/)
 [![ServiceNow SDK](https://img.shields.io/badge/ServiceNow%20SDK-Fluent-4285F4.svg)](https://servicenow.github.io/sdk/)
 
@@ -54,11 +56,11 @@ The [ServiceNow SDK](https://servicenow.github.io/sdk/) makes this possible by l
 
 ## Prerequisites
 
-| Tool                           | Version | Purpose                                              |
-| ------------------------------ | ------- | ---------------------------------------------------- |
-| [mise](https://mise.jdx.dev/)  | Latest  | Runtime version management (auto-installs Node.js)   |
-| [Node.js](https://nodejs.org/) | 24+     | Runtime (managed automatically by mise)              |
-| [pnpm](https://pnpm.io/)       | 11+     | Package manager (auto-enabled via `corepack enable`) |
+| Tool                           | Version                              | Purpose                                            |
+| ------------------------------ | ------------------------------------ | -------------------------------------------------- |
+| [mise](https://mise.jdx.dev/)  | Latest                               | Runtime version management (auto-installs Node.js) |
+| [Node.js](https://nodejs.org/) | Pinned in [`.mise.toml`](.mise.toml) | Runtime (managed automatically by mise)            |
+| [pnpm](https://pnpm.io/)       | Pinned in [`.mise.toml`](.mise.toml) | Package manager (managed automatically by mise)    |
 
 ### Installation
 
@@ -67,7 +69,7 @@ The [ServiceNow SDK](https://servicenow.github.io/sdk/) makes this possible by l
 brew install mise
 mise trust   # Trust this repo's .mise.toml
 
-# 2. Node.js is managed by mise (.mise.toml specifies node 24)
+# 2. Node.js and pnpm are managed by mise (.mise.toml pins the exact versions)
 mise install
 
 # 3. Enable pnpm via corepack
@@ -78,7 +80,7 @@ pnpm install
 ```
 
 > [!NOTE]
-> If you don't use `mise`, manually install Node.js 24 or later.
+> If you don't use `mise`, manually install the Node.js and pnpm versions pinned in [`.mise.toml`](.mise.toml).
 
 ## Quick Start
 
