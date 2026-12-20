@@ -23,7 +23,7 @@
     "typecheck": "tsc --noEmit"
   },
   "devDependencies": {
-    "@servicenow/sdk": "4.14.4",
+    "@servicenow/sdk": "4.15.0",
     "@vitest/coverage-v8": "5.1.2",
     "oxfmt": "0.81.0",
     "oxlint": "1.96.0",
